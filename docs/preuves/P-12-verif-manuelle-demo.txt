@@ -1,0 +1,23 @@
+# P-12 — Vérification manuelle de la stack de démonstration après correction (backend corrigé, commit 90496b6)
+Date : 2026-12-11T15:51:56+01:00
+
+$ curl -s http://localhost:3000/api/tasks
+[{"_id":"6b1c0d5c017e26447efcae7c","title":"Découvrir l application","description":"Tâche de démonstration créée via l API corrigée","priority":"high","createdAt":"2026-12-11T14:49:00.351Z","updatedAt":"2026-12-11T14:49:00.351Z","__v":0}]
+
+# POST titre vide -> 400 attendu (avant correction : 500 ou 201)
+$ curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" -d "{\"title\":\"   \",\"priority\":\"medium\"}" http://localhost:3000/api/tasks
+400
+
+# POST JSON malformé -> 400 attendu (avant : 200 "Something went wrong")
+$ curl -s -X POST -H "Content-Type: application/json" -d "{\"title\": \"Test\"," http://localhost:3000/api/tasks
+{"error":"JSON malformé"}
+
+# PUT priorité invalide sur tâche existante -> 400 attendu (avant : 500)
+$ curl -s -o /dev/null -w "%{http_code}" -X PUT -d '{"title":"x","priority":"urgent"}' http://localhost:3000/api/tasks/6b1c0d5c017e26447efcae7c
+400
+
+# GET /api/tasks/{id inconnu} -> 404 attendu (S-12, hors périmètre obligatoire)
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/tasks/000000000000000000000000
+404
+
+# Capture de l interface corrigée : P-12-capture-accueil-apres.png

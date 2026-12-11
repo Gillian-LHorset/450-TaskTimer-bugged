@@ -1,0 +1,9 @@
+# P-03 — Persistance MongoDB : tâche conservée après redémarrage du backend
+Date : 2026-12-11T15:26:12+01:00
+
+1) POST /api/tasks {"title":"Tâche de vérification démarrage","priority":1} -> 201 (voir P-01 journal)
+2) Arrêt du processus backend, puis redémarrage (npm run dev)
+3) GET /api/tasks après redémarrage :
+
+$ curl -s http://localhost:3000/api/tasks
+[{"_id":"6b1c07fb5442c1c171792358","title":"Tâche de vérification démarrage","description":"","priority":1,"createdAt":"2026-12-11T14:26:03.710Z","updatedAt":"2026-12-11T14:26:03.710Z","__v":0}]

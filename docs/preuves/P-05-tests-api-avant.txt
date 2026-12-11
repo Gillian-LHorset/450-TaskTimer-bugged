@@ -1,0 +1,142 @@
+
+> tasktimer-tests@1.0.0 test:api
+> node --test --test-reporter spec --test-force-exit 'api/*.test.js'
+
+[MongoDB] connected
+[0mPOST /api/tasks [31m500[0m 26.313 ms - 25[0m
+✖ TC-03 — POST valide : 201, dates serveur, persistance (CR-1, CR-2, CR-5 ; B-01, B-09) (193.417819ms)
+[0mPOST /api/tasks [31m500[0m 2.318 ms - 25[0m
+✖ TC-04 — POST titre espace : 400 + error, aucune ecriture (CR-2 ; B-02, B-03) (20.476416ms)
+[BUG-ERROR] Expected double-quoted property name in JSON at position 17 (line 1 column 18)
+✖ TC-05 — POST JSON malforme : 400 + error, aucune ecriture (B-12) (16.218693ms)
+[0mGET /api/tasks [32m200[0m 13.421 ms - 182[0m
+[0mPUT /api/tasks/6b1c0dd3433dd80598d8d22e [31m500[0m 11.088 ms - 25[0m
+✖ TC-06 — PUT complet : 200, champs remplaces, createdAt immuable, updatedAt maj (CR-1, CR-5 ; B-04 a B-08) (76.35346ms)
+[0mPUT /api/tasks/000000000000000000000000 [31m500[0m 4.545 ms - 25[0m
+[0mPUT /api/tasks/000000000000000000000000 [32m200[0m 14.070 ms - 4[0m
+[0mDELETE /api/tasks/000000000000000000000000 [32m204[0m 9.306 ms - -[0m
+✖ TC-07 — PUT et DELETE sur ID valide inconnu : 404 (B-05, B-10, B-11) (71.594784ms)
+[0mGET /api/tasks [32m200[0m 15.403 ms - 175[0m
+[0mDELETE /api/tasks/6b1c0dd3433dd80598d8d232 [32m204[0m 5.327 ms - -[0m
+[0mGET /api/tasks [32m200[0m 5.991 ms - 2[0m
+✔ TC-08 — DELETE existant : 204 sans corps, disparition persistee (CR-1 ; B-10, B-14) (84.795844ms)
+[0mPOST /api/tasks [31m500[0m 1.969 ms - 25[0m
+✖ TC-12 — Securite : rejet des entrees invalides sans alteration des dates (B-02, B-08, B-09) (14.186432ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1243.187945
+
+✖ failing tests:
+
+test at api/tasks.api.test.js:45:1
+✖ TC-03 — POST valide : 201, dates serveur, persistance (CR-1, CR-2, CR-5 ; B-01, B-09) (193.417819ms)
+  AssertionError [ERR_ASSERTION]: statut attendu 201, observe : 500 {"error":"create failed"}
+  
+  500 !== 201
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:54:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api/tasks.api.test.js:75:1
+✖ TC-04 — POST titre espace : 400 + error, aucune ecriture (CR-2 ; B-02, B-03) (20.476416ms)
+  AssertionError [ERR_ASSERTION]: statut attendu 400, observe : 500 {"error":"create failed"}
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:85:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api/tasks.api.test.js:90:1
+✖ TC-05 — POST JSON malforme : 400 + error, aucune ecriture (B-12) (16.218693ms)
+  AssertionError [ERR_ASSERTION]: statut attendu 400, observe : 200 {"error":"Something went wrong"}
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:100:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api/tasks.api.test.js:105:1
+✖ TC-06 — PUT complet : 200, champs remplaces, createdAt immuable, updatedAt maj (CR-1, CR-5 ; B-04 a B-08) (76.35346ms)
+  AssertionError [ERR_ASSERTION]: statut attendu 200, observe : 500 {"error":"update failed"}
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:127:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api/tasks.api.test.js:150:1
+✖ TC-07 — PUT et DELETE sur ID valide inconnu : 404 (B-05, B-10, B-11) (71.594784ms)
+  AssertionError [ERR_ASSERTION]: PUT ID inconnu : statut attendu 404, observe : 500 {"error":"update failed"}
+  
+  500 !== 404
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:175:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api/tasks.api.test.js:199:1
+✖ TC-12 — Securite : rejet des entrees invalides sans alteration des dates (B-02, B-08, B-09) (14.186432ms)
+  AssertionError [ERR_ASSERTION]: POST invalide : statut attendu 400, observe : 500 {"error":"create failed"}
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///home/gillian/git/450-TaskTimer-bugged/tests/api/tasks.api.test.js:209:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,14 @@
+
+> tasktimer-tests@1.0.0 test:unit
+> node --test --test-reporter spec --test-force-exit 'unit/*.test.js'
+
+✔ TC-01 — Validation unitaire : titre vide ou espace refuse (CR-2) (1.510948ms)
+✔ TC-02 — Validation unitaire : priorite hors low/medium/high refusee (CR-2) (0.638128ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.861279

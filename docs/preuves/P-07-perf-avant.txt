@@ -1,0 +1,37 @@
+# P-07 — Test de performance GET /api/tasks (campagne initiale, version buggée)
+Date : 2026-12-11T15:44:50+01:00
+Paramètres : 200 tâches amorcées, N=1000 requêtes, concurrence C=20, backend de test sur 3001 (tasktimer_test).
+Seuil fixé avant exécution : 100 % réponses 200, moyenne <= 200 ms, p95 <= 500 ms.
+
+$ npm run test:perf
+
+> tasktimer-tests@1.0.0 test:perf
+> node perf/load.mjs
+
+{
+  "test": "TC-11",
+  "cible": "GET /api/tasks",
+  "tachesEnBase": 200,
+  "requetes": 1000,
+  "concurrence": 20,
+  "totalMs": 6627.1,
+  "debitReqParS": 150.9,
+  "moyenneMs": 131.8,
+  "p50Ms": 124.2,
+  "p95Ms": 206.7,
+  "p99Ms": 264.3,
+  "maxMs": 648.7,
+  "statuts": {
+    "200": 1000
+  },
+  "erreurs": 0,
+  "tauxErreurPct": 0,
+  "seuil": {
+    "moyenneMs": 200,
+    "p95Ms": 500,
+    "tauxErreurPct": 0
+  },
+  "verdict": "SEUIL ATTEINT"
+}
+
+Code de sortie : 0

@@ -1,0 +1,72 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 e2e/app.e2e.spec.js:11:1 › TC-09 — Parcours E2E succes : liste au chargement, creation, modification, suppression persistees (CR-1, CR-3, CR-4, CR-6) (6.8s)
+  ✘  2 e2e/app.e2e.spec.js:67:1 › TC-10 — Parcours E2E erreur : titre vide et backend injoignable (CR-2, CR-4, CR-6 ; B-15, B-16, B-17) (5.4s)
+
+
+  1) e2e/app.e2e.spec.js:11:1 › TC-09 — Parcours E2E succes : liste au chargement, creation, modification, suppression persistees (CR-1, CR-3, CR-4, CR-6) 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.list .item')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.list .item') with timeout 5000ms
+      - waiting for locator('.list .item')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      14 |   await expect(page.getByRole('heading', { name: 'Tâches' })).toBeVisible();
+      15 |   await capture(page, 'tc09-1-liste-au-chargement');
+    > 16 |   await expect(page.locator('.list .item')).toHaveCount(2, { timeout: 5000 });
+         |                                             ^
+      17 |   await expect(page.locator('.list .item', { hasText: 'Tâche héritée 1' })).toHaveCount(1);
+      18 |
+      19 |   // 2. Creation via le formulaire (B-01, B-15) — libelles francais (B-19)
+        at /home/gillian/git/450-TaskTimer-bugged/tests/e2e/app.e2e.spec.js:16:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/app.e2e-TC-09-—-Parcours-E-31b1d-istees-CR-1-CR-3-CR-4-CR-6-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/app.e2e-TC-09-—-Parcours-E-31b1d-istees-CR-1-CR-3-CR-4-CR-6-/error-context.md
+
+  2) e2e/app.e2e.spec.js:67:1 › TC-10 — Parcours E2E erreur : titre vide et backend injoignable (CR-2, CR-4, CR-6 ; B-15, B-16, B-17) 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.list .item')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.list .item') with timeout 5000ms
+      - waiting for locator('.list .item')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      72 |
+      73 |   await page.goto('/');
+    > 74 |   await expect(page.locator('.list .item')).toHaveCount(2, { timeout: 5000 });
+         |                                             ^
+      75 |   const compteInitial = await page.locator('.list .item').count();
+      76 |
+      77 |   // a) Titre vide : aucun appel reseau, message visible, saisie conservee, aucun faux ajout (B-17, B-15)
+        at /home/gillian/git/450-TaskTimer-bugged/tests/e2e/app.e2e.spec.js:74:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/app.e2e-TC-10-—-Parcours-E-3193f-2-CR-4-CR-6-B-15-B-16-B-17-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/app.e2e-TC-10-—-Parcours-E-3193f-2-CR-4-CR-6-B-15-B-16-B-17-/error-context.md
+
+  2 failed
+    e2e/app.e2e.spec.js:11:1 › TC-09 — Parcours E2E succes : liste au chargement, creation, modification, suppression persistees (CR-1, CR-3, CR-4, CR-6) 
+    e2e/app.e2e.spec.js:67:1 › TC-10 — Parcours E2E erreur : titre vide et backend injoignable (CR-2, CR-4, CR-6 ; B-15, B-16, B-17) 

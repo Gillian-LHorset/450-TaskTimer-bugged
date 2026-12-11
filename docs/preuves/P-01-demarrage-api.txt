@@ -1,0 +1,15 @@
+# P-01 — Vérification démarrage API (GET /api/tasks)
+Date : 2026-12-11T15:25:59+01:00
+
+$ curl -i http://localhost:3000/api/tasks
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+ETag: W/"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w"
+Date: Fri, 11 Dec 2026 14:25:59 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[]

@@ -1,0 +1,37 @@
+# P-11 — Test de performance GET /api/tasks (après correction, S-01 à S-14 appliquées)
+Date : 2026-12-11T15:48:31+01:00
+Paramètres : 200 tâches amorcées, N=1000 requêtes, concurrence C=20, backend de test sur 3001 (tasktimer_test).
+Seuil fixé avant exécution : 100 % réponses 200, moyenne <= 200 ms, p95 <= 500 ms.
+
+$ npm run test:perf
+
+> tasktimer-tests@1.0.0 test:perf
+> node perf/load.mjs
+
+{
+  "test": "TC-11",
+  "cible": "GET /api/tasks",
+  "tachesEnBase": 200,
+  "requetes": 1000,
+  "concurrence": 20,
+  "totalMs": 6503.8,
+  "debitReqParS": 153.8,
+  "moyenneMs": 129.4,
+  "p50Ms": 110.9,
+  "p95Ms": 267.3,
+  "p99Ms": 379.8,
+  "maxMs": 562.5,
+  "statuts": {
+    "200": 1000
+  },
+  "erreurs": 0,
+  "tauxErreurPct": 0,
+  "seuil": {
+    "moyenneMs": 200,
+    "p95Ms": 500,
+    "tauxErreurPct": 0
+  },
+  "verdict": "SEUIL ATTEINT"
+}
+
+Code de sortie : 0
