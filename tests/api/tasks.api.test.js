@@ -150,7 +150,8 @@ test('TC-06 — PUT complet : 200, champs remplaces, createdAt immuable, updated
 test('TC-07 — PUT et DELETE sur ID valide inconnu : 404 (B-05, B-10, B-11)', async () => {
   await resetTasks();
 
-  // Les deux requetes sont emises avant toute assertion afin d'observer les deux comportements.
+  // Les requêtes sont émises avant toute assertion afin d'observer tous les comportements.
+  // a) Payload avec priorité hors référentiel (non castable par le schéma initial).
   const put = await fetch(`${baseUrl}/${ID_INCONNU}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -158,11 +159,22 @@ test('TC-07 — PUT et DELETE sur ID valide inconnu : 404 (B-05, B-10, B-11)', a
   });
   const corpsPut = await put.json().catch(() => null);
 
+  // b) Payload priorité numérique (hors contrat : priority doit être une chaîne low/medium/high)
+  //    → 400 attendu (validation avant tout). Sur la version buggée, cette requête révèle
+  //    le comportement « 200 + corps null » documenté sous B-05.
+  const putHorsContrat = await fetch(`${baseUrl}/${ID_INCONNU}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'Fantome', priority: 1, description: '' }),
+  });
+  const corpsPutHorsContrat = await putHorsContrat.text().catch(() => null);
+
   const suppr = await fetch(`${baseUrl}/${ID_INCONNU}`, { method: 'DELETE' });
   const corpsSuppr = await suppr.text().catch(() => null);
 
   assert.equal(put.status, 404, `PUT ID inconnu : statut attendu 404, observe : ${put.status} ${JSON.stringify(corpsPut)}`);
   assert.ok(corpsPut && typeof corpsPut.error === 'string', `corps d'erreur attendu sur PUT, observe : ${JSON.stringify(corpsPut)}`);
+  assert.equal(putHorsContrat.status, 400, `PUT priorité hors contrat : statut attendu 400, observe : ${putHorsContrat.status} corps ${JSON.stringify(corpsPutHorsContrat)}`);
   assert.equal(suppr.status, 404, `DELETE ID inconnu : statut attendu 404, observe : ${suppr.status} corps ${JSON.stringify(corpsSuppr)}`);
   assert.equal(await countTasks(), 0, 'aucune ecriture ne doit avoir lieu en base');
 });
