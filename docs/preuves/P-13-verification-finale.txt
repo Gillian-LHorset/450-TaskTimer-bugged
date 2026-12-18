@@ -1,0 +1,27 @@
+P-13 — Vérification finale avant remise (non-régression complète)
+===================================================================
+Date : 18.12.2026
+Contexte : relance intégrale de la suite (TC-01 à TC-12) sur le dépôt final,
+base isolée mongodb://127.0.0.1:27017/tasktimer_test (conteneur Docker
+tasktimer-mongo, mongo:4.4). Les preuves de la campagne documentée
+(P-04 à P-11) restent celles archivées lors des exécutions initiales et
+après correction ; la présente preuve atteste que la suite est toujours
+exécutable et conforme au moment de la remise.
+
+Commandes (depuis tests/) :
+  npm run test:unit   → TC-01, TC-02
+  npm run test:api    → TC-03..TC-08, TC-12
+  npm run test:e2e    → TC-09, TC-10 (serveurs dédiés 3001/5174 démarrés par Playwright)
+  npm run test:perf   → TC-11 (backend de test dédié démarré sur 3001, puis arrêté)
+
+Résultats :
+  - Tests unitaires .......... 2/2 pass   (TC-01, TC-02)
+  - Tests intégration API .... 7/7 pass   (TC-03, TC-04, TC-05, TC-06, TC-07, TC-08, TC-12)
+  - Tests E2E ................ 2/2 pass   (TC-09, TC-10) — 2 passed (6.7s)
+  - Performance (TC-11) ...... 1000/1000 réponses 200, 0 erreur
+                               moyenne 98.8 ms (seuil ≤ 200 ms)
+                               p50 94.8 ms ; p95 144.4 ms (seuil ≤ 500 ms)
+                               p99 203.1 ms ; max 332 ms
+                               débit 200.9 req/s — verdict : SEUIL ATTEINT
+
+Bilan : 12/12 cas conformes, aucun échec, seuil de performance atteint.
