@@ -5,10 +5,8 @@
 **Évaluation et correction de l'application TaskTimer_Bugged**
 
 - **Élève :** Gillian L'Horset
-- **Classe :** ______________________
-- **Enseignant :** ______________________
-- **Date :** 18.12.2026
-- **Version :** 1.0 — finale
+- **Classe :** CID3B
+- **Enseignant :** Dimitrios Lymberis
 
 Documents de référence : cahier des charges `S-450-01_Cahier_des_charges_TaskTimer.pdf`, grille d'évaluation `S-P450_Grille_evaluation_TaskTimer.pdf`, structure obligatoire `S-P450_Modele_rapport_TaskTimer.pdf` (dossier `docs/`). Les références entre crochets renvoient aux critères de la grille (ENV, ANA, CT, STR, PT, AUTO, RES, DOC, COR, PER, SEC).
 
@@ -16,47 +14,47 @@ Documents de référence : cahier des charges `S-450-01_Cahier_des_charges_TaskT
 
 # Sommaire
 
-| N° | Section | Page |
-| -- | ------- | ---- |
-| 1 | Introduction et contexte | 3 |
-| 2 | Mise en place de l'environnement | 4 |
-| 2.1 | Matériel, système, versions et outils | 4 |
-| 2.2 | Installation et lancement | 4 |
-| 2.3 | Variables d'environnement et base de test | 4 |
-| 2.4 | Vérification du démarrage | 4 |
-| 2.5 | Difficultés et solutions | 4 |
-| 3 | Analyse initiale de l'application | 6 |
-| 3.1 | Anomalies confirmées (B-xx) | 6 |
-| 3.2 | Hypothèses issues de la lecture du code (A-xx) | 7 |
-| 3.3 | Constat global | 7 |
-| 4 | Concept de test [CT1–CT6] | 8 |
-| 4.1 | Objectifs | 8 |
-| 4.2 | Périmètre et exclusions | 8 |
-| 4.3 | Types et niveaux de tests | 8 |
-| 4.4 | Risques, impacts et liens avec les anomalies | 8 |
-| 4.5 | Ressources, données et environnement de test | 9 |
-| 4.6 | Critères d'entrée et de sortie mesurables | 9 |
-| 5 | Stratégie et plan de test [STR1–STR4, PT1–PT4] | 10 |
-| 5.1 | Approche basée sur les risques et priorisation justifiée | 10 |
-| 5.2 | Outils et justification | 10 |
-| 5.3 | Ordre d'exécution et justification | 10 |
-| 5.4 | Scénarios couvrant CRUD, erreurs et limites pertinentes | 10 |
-| 5.5 | Cas de test détaillés et conditions de réussite | 11 |
-| 6 | Implémentation et exécution des tests [AUTO, RES] | 13 |
-| 6.1 | Mise en œuvre de la suite de tests | 13 |
-| 6.2 | Enregistreur de preuves (P-01 à P-13) | 13 |
-| 6.3 | Exécution initiale sur TaskTimer_Bugged (avant correction) | 13 |
-| 6.4 | Performance (TC-11) | 14 |
-| 6.5 | Sécurité (TC-12) | 14 |
-| 6.6 | Exécution après correction et non-régression | 14 |
-| 7 | Analyse des résultats et traçabilité [RES, DOC] | 15 |
-| 7.1 | Bilan de l'exécution initiale | 15 |
-| 7.2 | Matrice de traçabilité exigences ↔ anomalies ↔ tests | 15 |
-| 7.3 | Risques confirmés (§4.4) et évolution après correction | 15 |
-| 7.4 | Conclusion sur la stratégie de test | 15 |
-| 8 | Corrections et vérification [COR, PER, SEC] | 16 |
-| 9 | Conclusion et bilan | 18 |
-| 10 | Annexes et fichiers remis | 19 |
+| N°  | Section                                                    |
+| --- | ---------------------------------------------------------- |
+| 1   | Introduction et contexte                                   |
+| 2   | Mise en place de l'environnement                           |
+| 2.1 | Matériel, système, versions et outils                      |
+| 2.2 | Installation et lancement                                  |
+| 2.3 | Variables d'environnement et base de test                  |
+| 2.4 | Vérification du démarrage                                  |
+| 2.5 | Difficultés et solutions                                   |
+| 3   | Analyse initiale de l'application                          |
+| 3.1 | Anomalies confirmées (B-xx)                                |
+| 3.2 | Hypothèses issues de la lecture du code (A-xx)             |
+| 3.3 | Constat global                                             |
+| 4   | Concept de test [CT1–CT6]                                  |
+| 4.1 | Objectifs                                                  |
+| 4.2 | Périmètre et exclusions                                    |
+| 4.3 | Types et niveaux de tests                                  |
+| 4.4 | Risques, impacts et liens avec les anomalies               |
+| 4.5 | Ressources, données et environnement de test               |
+| 4.6 | Critères d'entrée et de sortie mesurables                  |
+| 5   | Stratégie et plan de test [STR1–STR4, PT1–PT4]             |
+| 5.1 | Approche basée sur les risques et priorisation justifiée   |
+| 5.2 | Outils et justification                                    |
+| 5.3 | Ordre d'exécution et justification                         |
+| 5.4 | Scénarios couvrant CRUD, erreurs et limites pertinentes    |
+| 5.5 | Cas de test détaillés et conditions de réussite            |
+| 6   | Implémentation et exécution des tests [AUTO, RES]          |
+| 6.1 | Mise en œuvre de la suite de tests                         |
+| 6.2 | Enregistreur de preuves (P-01 à P-13)                      |
+| 6.3 | Exécution initiale sur TaskTimer_Bugged (avant correction) |
+| 6.4 | Performance (TC-11)                                        |
+| 6.5 | Sécurité (TC-12)                                           |
+| 6.6 | Exécution après correction et non-régression               |
+| 7   | Analyse des résultats et traçabilité [RES, DOC]            |
+| 7.1 | Bilan de l'exécution initiale                              |
+| 7.2 | Matrice de traçabilité exigences ↔ anomalies ↔ tests       |
+| 7.3 | Risques confirmés (§4.4) et évolution après correction     |
+| 7.4 | Conclusion sur la stratégie de test                        |
+| 8   | Corrections et vérification [COR, PER, SEC]                |
+| 9   | Conclusion et bilan                                        |
+| 10  | Annexes et fichiers remis                                  |
 
 ---
 
@@ -321,6 +319,8 @@ Les risques identifiés lors de l'analyse initiale (`section 3`) sont reliés au
 
 - **Après correction (étape 5)** : les anomalies traitées font l'objet d'une correction traçable, d'un retest concluant et d'une campagne de non-régression documentée avec résultats avant/après.
 
+- **Critère de mise en production (go/no-go)** : la mise en production du site n'est validée que si au moins **85 %** des cas de test exécutés affichent le statut `Succès`. En dessous de ce seuil de 85 % de réussite, la mise en production est reportée : les échecs restants sont analysés, corrigés puis soumis à une nouvelle campagne de tests jusqu'à atteindre le seuil.
+
 ---
 
 # 5. Stratégie et plan de test [STR1–STR4, PT1–PT4]
@@ -425,21 +425,21 @@ Points d'isolation : le backend E2E est démarré par Playwright avec `MONGODB_U
 
 ## 6.2 Enregistreur de preuves (P-01 à P-13)
 
-| Réf.           | Contenu                                                     | Fichier (`docs/preuves/`)                                                   |
-| -------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
-| P-01           | Démarrage API : GET /api/tasks → 200 + `[]`                 | `P-01-demarrage-api.txt`                                                    |
-| P-02           | Démarrage interface : 200, HTML Vue servi, proxy /api       | `P-02-demarrage-ui.txt`                                                     |
-| P-02 (capture) | Accueil de l'interface (version buggée)                     | `P-02-capture-accueil-avant.png`                                            |
-| P-03           | Persistance : tâche conservée après redémarrage du backend  | `P-03-persistance.txt`                                                      |
-| P-04           | Campagne initiale — tests unitaires (2/2 en échec)          | `P-04-tests-unitaires-avant.txt`                                            |
-| P-05           | Campagne initiale — tests API (1/7 en succès)               | `P-05-tests-api-avant.txt`                                                  |
-| P-06           | Campagne initiale — tests E2E (2/2 en échec) + capture      | `P-06-tests-e2e-avant.txt`, `captures-avant/tc09-1-liste-au-chargement.png` |
-| P-07           | Performance initiale (seuil atteint)                        | `P-07-perf-avant.txt`                                                       |
-| P-08           | Après correction — tests unitaires (2/2 succès)             | `P-08-tests-unitaires-apres.txt`                                            |
-| P-09           | Après correction — tests API (7/7 succès)                   | `P-09-tests-api-apres.txt`                                                  |
-| P-10           | Après correction — tests E2E (2/2 succès) + 6 captures      | `P-10-tests-e2e-apres.txt`, `captures-apres/`                               |
-| P-11           | Performance après correction (seuil atteint)                | `P-11-perf-apres.txt`                                                       |
-| P-12           | Vérification manuelle de la stack de démonstration corrigée | `P-12-verif-manuelle-demo.txt`, `P-12-capture-accueil-apres.png`            |
+| Réf.           | Contenu                                                                                      | Fichier (`docs/preuves/`)                                                   |
+| -------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| P-01           | Démarrage API : GET /api/tasks → 200 + `[]`                                                  | `P-01-demarrage-api.txt`                                                    |
+| P-02           | Démarrage interface : 200, HTML Vue servi, proxy /api                                        | `P-02-demarrage-ui.txt`                                                     |
+| P-02 (capture) | Accueil de l'interface (version buggée)                                                      | `P-02-capture-accueil-avant.png`                                            |
+| P-03           | Persistance : tâche conservée après redémarrage du backend                                   | `P-03-persistance.txt`                                                      |
+| P-04           | Campagne initiale — tests unitaires (2/2 en échec)                                           | `P-04-tests-unitaires-avant.txt`                                            |
+| P-05           | Campagne initiale — tests API (1/7 en succès)                                                | `P-05-tests-api-avant.txt`                                                  |
+| P-06           | Campagne initiale — tests E2E (2/2 en échec) + capture                                       | `P-06-tests-e2e-avant.txt`, `captures-avant/tc09-1-liste-au-chargement.png` |
+| P-07           | Performance initiale (seuil atteint)                                                         | `P-07-perf-avant.txt`                                                       |
+| P-08           | Après correction — tests unitaires (2/2 succès)                                              | `P-08-tests-unitaires-apres.txt`                                            |
+| P-09           | Après correction — tests API (7/7 succès)                                                    | `P-09-tests-api-apres.txt`                                                  |
+| P-10           | Après correction — tests E2E (2/2 succès) + 6 captures                                       | `P-10-tests-e2e-apres.txt`, `captures-apres/`                               |
+| P-11           | Performance après correction (seuil atteint)                                                 | `P-11-perf-apres.txt`                                                       |
+| P-12           | Vérification manuelle de la stack de démonstration corrigée                                  | `P-12-verif-manuelle-demo.txt`, `P-12-capture-accueil-apres.png`            |
 | P-13           | Vérification finale avant remise : suite complète relancée, 12/12, seuil performance atteint | `P-13-verification-finale.txt`                                              |
 
 ## 6.3 Exécution initiale sur TaskTimer_Bugged (avant correction)
@@ -589,7 +589,7 @@ Vérification finale avant remise (18.12.2026, P-13) : relance intégrale de la 
 
 La version remise `TaskTimer_Bugged` présentait une illusion de succès systémique : les trois écritures de l'interface simulaient un succès sans persistance (B-13 à B-15), l'API transformait les erreurs en 200/204 (B-11, B-12) et la validation était doublement absente (stub côté utilitaire B-02, schéma laxiste côté modèle B-03). L'analyse initiale a recensé 21 anomalies confirmées (4 bloquantes, 11 élevées, 6 moyennes) et 7 hypothèses de lecture de code, toutes tranchées (6 confirmées, 1 infirmée).
 
-Après application des correctifs S-01 à S-14, la campagne complète est passée de 10/12 échecs (état initial documenté) à **12/12 conformes**, sans régression sur les cas nominaux TC-08 et TC-11, et le seuil de performance fixé avant exécution est atteint avant comme après correction. La matrice de traçabilité (§7.2) montre que les six critères de réception CR-1 à CR-6, le contrat API et les exigences de performance et de sécurité sont couverts par au moins un cas de test et sont tous conformes après correction. Les correctifs respectent la démarche imposée : comprendre avant de tester, tester avant de corriger — aucun correctif n'a été appliqué avant l'archivage des résultats initiaux (P-04 à P-07).
+Après application des correctifs S-01 à S-14, la campagne complète est passée de 10/12 échecs (état initial documenté) à **12/12 conformes** (100 % de réussite, au-delà du seuil de mise en production de 85 % fixé en §4.6), sans régression sur les cas nominaux TC-08 et TC-11, et le seuil de performance fixé avant exécution est atteint avant comme après correction. La matrice de traçabilité (§7.2) montre que les six critères de réception CR-1 à CR-6, le contrat API et les exigences de performance et de sécurité sont couverts par au moins un cas de test et sont tous conformes après correction. Les correctifs respectent la démarche imposée : comprendre avant de tester, tester avant de corriger — aucun correctif n'a été appliqué avant l'archivage des résultats initiaux (P-04 à P-07).
 
 ## 9.2 Risques restants et limites des tests
 
@@ -613,13 +613,13 @@ Trois enseignements structurent ce bilan (§7.1) : un jeu de tests purement nomi
 
 ## 10.1 Livrables
 
-| Livrable (CDC §7)                | Fichier / emplacement                              | Commit / version              |
-| -------------------------------- | -------------------------------------------------- | ----------------------------- |
-| 1. Rapport final (PDF)           | `docs/R-I450-gillhorset-RapportDeProjet.pdf` (+ `.md`) | Finalisation du 18.12.2026   |
-| 2. Projet avec tests et scripts  | `backend/`, `frontend/`, `tests/`, `README.md`     | `1eeb533` (corrections), `edaddb6`/`06112a1` (tests) |
-| 3. TESTING.md                    | `TESTING.md` (racine du dépôt)                     | Finalisation du 18.12.2026    |
-| 4. Journal de travail            | `docs/journal.md`                                  | Finalisation du 18.12.2026    |
-| 5. Preuves d'exécution et retest | `docs/preuves/` (P-01 à P-13, captures avant/après)| `edaddb6` à `06112a1` + P-13  |
+| Livrable (CDC §7)                | Fichier / emplacement                                  | Commit / version                                     |
+| -------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| 1. Rapport final (PDF)           | `docs/R-I450-gillhorset-RapportDeProjet.pdf` (+ `.md`) | Finalisation du 18.12.2026                           |
+| 2. Projet avec tests et scripts  | `backend/`, `frontend/`, `tests/`, `README.md`         | `1eeb533` (corrections), `edaddb6`/`06112a1` (tests) |
+| 3. TESTING.md                    | `TESTING.md` (racine du dépôt)                         | Finalisation du 18.12.2026                           |
+| 4. Journal de travail            | `docs/journal.md`                                      | Finalisation du 18.12.2026                           |
+| 5. Preuves d'exécution et retest | `docs/preuves/` (P-01 à P-13, captures avant/après)    | `edaddb6` à `06112a1` + P-13                         |
 
 Commits clés : `c323311` (projet remis), `edaddb6` (suite de tests TC-01 à TC-12), `1eeb533` (corrections S-01 à S-14), `06112a1` (TC-07 enrichi), puis commits de finalisation du 18.12.2026 (voir `git log`).
 
