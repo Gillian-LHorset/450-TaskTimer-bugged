@@ -197,6 +197,12 @@ Les anomalies ont ensuite été reproduites ou vérifiées à l'exécution lors 
 
 Répartition : 4 bloquantes, 11 élevées, 6 moyennes.
 
+**Justification des gravités** :
+
+- **Bloquante** (B-01, B-13, B-14, B-15) : l'anomalie rend une fonction essentielle de l'application inutilisable ou produit une perte de données irréversible pour l'utilisateur. B-01 (POST → 500) empêche toute création via l'API. B-13, B-14, B-15 (UI édition/suppression/création) simulent un succès sans persistance : l'utilisateur perd son travail sans le savoir — impact critique sur la confiance et les données.
+- **Élevée** (B-02 à B-07, B-10 à B-12, B-16, B-17) : l'anomalie viole un contrat explicite (validation, codes HTTP, dates serveur) ou masque des erreurs, mais une contournement ou une correction manuelle reste possible. L'application fonctionne partiellement.
+- **Moyenne** (B-08, B-09, B-18 à B-21) : l'anomalie affecte la conformité (langue, charte, affichage) ou une protection secondaire (dates forgées) sans bloquer l'usage nominal de l'application.
+
 ## 3.2 Hypothèses issues de la lecture du code (A-xx)
 
 Hypothèses formulées à la lecture du code et tranchées pendant les tests ou la correction (étapes 4 et 5).
@@ -615,10 +621,10 @@ Trois enseignements structurent ce bilan (§7.1) : un jeu de tests purement nomi
 
 | Livrable (CDC §7)                | Fichier / emplacement                                  | Commit / version                                     |
 | -------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
-| 1. Rapport final (PDF)           | `docs/R-I450-gillhorset-RapportDeProjet.pdf` (+ `.md`) | Finalisation du 18.12.2026                           |
+| 1. Rapport final (PDF)           | `docs/R-450-gillhorset-RapportDeProjet.pdf` (+ `.md`) | Finalisation du 18.12.2026 — PDF à générer |
 | 2. Projet avec tests et scripts  | `backend/`, `frontend/`, `tests/`, `README.md`         | `1eeb533` (corrections), `edaddb6`/`06112a1` (tests) |
 | 3. TESTING.md                    | `TESTING.md` (racine du dépôt)                         | Finalisation du 18.12.2026                           |
-| 4. Journal de travail            | `docs/journal.md`                                      | Finalisation du 18.12.2026                           |
+| 4. Journal de travail            | `docs/J-450-gillhorset-JournalDeTravail.md`            | Finalisation du 18.12.2026                           |
 | 5. Preuves d'exécution et retest | `docs/preuves/` (P-01 à P-13, captures avant/après)    | `edaddb6` à `06112a1` + P-13                         |
 
 Commits clés : `c323311` (projet remis), `edaddb6` (suite de tests TC-01 à TC-12), `1eeb533` (corrections S-01 à S-14), `06112a1` (TC-07 enrichi), puis commits de finalisation du 18.12.2026 (voir `git log`).

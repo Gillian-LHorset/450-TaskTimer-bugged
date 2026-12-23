@@ -49,3 +49,9 @@ Durée cumulée : 4 séances × 3 h 30 = 14 h.
 | 13:30              | Nettoyage : fusion des fichiers de travail (`anomalies.md`, `suggestions.md`, ancien `rapport.md`) dans le rapport final et ajout des sources du module ; export PDF du rapport (page de garde, sommaire paginé, preuve P-13) ; rédaction de `TESTING.md` et de ce journal (commits `1e6d7cf`, `94b0d0d`, `ed992f4`, 13h33) | 70 min | Terminé |
 | 14:40              | Finition du rapport : relecture complète, reformatage des tableaux, homogénéisation des identifiants et des renvois internes, sections 9-10 (synthèse de la qualité, risques restants, apprentissages) et annexes (commit `03d7e52`, 15h54)                                                                                 | 75 min | Terminé |
 | 15:55              | Ajout du critère de mise en production demandé par l'enseignant : validation de la mise en prod conditionnée à **minimum 85 % de réussite des tests** (nouveau critère de sortie §4.6, renvoi dans la synthèse §9.1) ; mise à jour de ce journal ; contrôle final des livrables                                             | 45 min | Terminé |
+
+### Séance 5 — 23.12.2026
+
+| Heure de début (≈) | Tâches                                | Durée  | État    |
+| ------------------ | ------------------------------------- | ------ | ------- |
+| 08:00              | Correction mineur de la documentation | 10 min | Terminé |

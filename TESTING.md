@@ -3,7 +3,7 @@
 Document de référence du projet QA **TaskTimer** (module 450, ETML). Il résume le concept
 et la stratégie de test appliqués à `TaskTimer_Bugged` ; le détail complet (risques,
 cas de test, résultats, preuves) figure dans
-[`docs/R-I450-gillhorset-RapportDeProjet.md`](docs/R-I450-gillhorset-RapportDeProjet.md),
+[`docs/R-450-gillhorset-RapportDeProjet.md`](docs/R-450-gillhorset-RapportDeProjet.md),
 sections 4 à 8. Les identifiants d'anomalies (B-xx) et de cas de test (TC-xx) sont
 stables sur tout le projet.
 
@@ -126,4 +126,4 @@ buggée, ils échouent en révélant les anomalies B-xx (résultats initiaux arc
   dégradation, vérification manuelle de la stack de démonstration (P-12), vérification
   finale avant remise (P-13, 18.12.2026).
 - Matrice de traçabilité exigences ↔ anomalies ↔ tests :
-  [`docs/R-I450-gillhorset-RapportDeProjet.md`](docs/R-I450-gillhorset-RapportDeProjet.md), §7.2.
+  [`docs/R-450-gillhorset-RapportDeProjet.md`](docs/R-450-gillhorset-RapportDeProjet.md), §7.2.
